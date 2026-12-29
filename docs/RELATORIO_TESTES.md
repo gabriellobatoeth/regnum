@@ -54,6 +54,7 @@ Esses tempos medem o servidor. Pela internet, soma-se a latência da rede.
 | ✅ | Sem botões decorativos | Controles principais da partida, dos menus e das configurações acionados com efeito conferido |
 | ✅ | Sem erros críticos no console | Restam avisos do Three.js e do driver de vídeo por software |
 | ✅ | URL pública efetivamente testada | 29/12/2026, https://regnum-10e6.onrender.com: convite, partida entre dois navegadores por HTTPS e WSS, atualização das duas páginas e terceiro barrado (`docs/testes/publicado.json`). Cena 3D carregada sem erros em tela de computador e em iPhone emulado. IP forjado não burla o limite de requisições |
+| ✅ | Troca de versão com partida em andamento | 29/12/2026, no endereço público: nova versão publicada no meio de uma partida, com lances antes, durante e depois. Os jogadores reconectaram sozinhos, e a lista de lances ficou idêntica nos dois navegadores, inclusive após atualizar as páginas |
 
 ## Condições adversas exercitadas
 
