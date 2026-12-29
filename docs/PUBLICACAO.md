@@ -2,9 +2,11 @@
 
 O jogo é um único processo Node que entrega o site, a API e o WebSocket no mesmo domínio. Rode **uma instância só**: as partidas em andamento vivem na memória do processo, e o banco serve para recuperá-las após reinícios.
 
-## O que falta para ir ao ar
+## Onde está hoje
 
-Uma conta de hospedagem. Não havia credencial de hospedagem autorizada neste ambiente, então nada foi publicado. Escolha um caminho:
+https://regnum-10e6.onrender.com, no plano gratuito do Render, desde 29/12/2026. **O banco gratuito expira em 28/01/2027.** Cada envio ao ramo `main` publica uma nova versão e reinicia o servidor.
+
+## Opções de hospedagem
 
 | | Render, plano gratuito | Fly.io | VPS com Docker |
 |---|---|---|---|
@@ -67,5 +69,5 @@ Faça também uma partida entre dois aparelhos em redes diferentes, por exemplo 
 
 - **Atualizações:** ao receber SIGTERM, o servidor congela os relógios e grava as partidas. Ao voltar, elas continuam de onde pararam.
 - **Saúde:** `GET /api/health`.
-- **IP do visitante:** o limite de requisições é por IP. No Render e no Fly, ele vem do cabeçalho gravado pela borda (`CLIENT_IP_HEADER`). Na VPS, `TRUST_PROXY` precisa corresponder ao número de proxies à frente. Se estiver errado, todos os jogadores dividem a mesma cota, e o sintoma é "muitas tentativas" ao criar salas com pouca gente. Isso não foi verificado no Render real.
+- **IP do visitante:** o limite de requisições é por IP. No Render e no Fly, ele vem do cabeçalho gravado pela borda (`CLIENT_IP_HEADER`). Na VPS, `TRUST_PROXY` precisa corresponder ao número de proxies à frente. Se estiver errado, todos os jogadores dividem a mesma cota, e o sintoma é "muitas tentativas" ao criar salas com pouca gente. No Render real, a cota por IP foi verificada, e um IP forjado não a burla.
 - **Dados:** partidas encerradas são apagadas após 30 dias. Salas sem atividade expiram antes disso, em no máximo 15 dias.

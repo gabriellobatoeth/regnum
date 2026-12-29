@@ -53,7 +53,7 @@ Esses tempos medem o servidor. Pela internet, soma-se a latência da rede.
 | ✅ | Configurações gráficas | As quatro predefinições mudam a renderização sem erro |
 | ✅ | Sem botões decorativos | Controles principais da partida, dos menus e das configurações acionados com efeito conferido |
 | ✅ | Sem erros críticos no console | Restam avisos do Three.js e do driver de vídeo por software |
-| ❌ | URL pública efetivamente testada | **Não executado.** Não há publicação. O teste está pronto: `npm run test:publicado` |
+| ✅ | URL pública efetivamente testada | 29/12/2026, https://regnum-10e6.onrender.com: convite, partida entre dois navegadores por HTTPS e WSS, atualização das duas páginas e terceiro barrado (`docs/testes/publicado.json`). Cena 3D carregada sem erros em tela de computador e em iPhone emulado. IP forjado não burla o limite de requisições |
 
 ## Condições adversas exercitadas
 
@@ -68,7 +68,7 @@ Latência alta e variável, queda de um lado, queda dos dois, atualização simu
 
 ## Não testado
 
-FPS em placa de vídeo real, Safari, Firefox, aparelhos físicos, qualidade auditiva dos sons, redes móveis reais, publicação em Render ou Fly.io (os arquivos `render.yaml` e `fly.toml` não foram executados).
+FPS em placa de vídeo real, Safari, Firefox, aparelhos físicos, qualidade auditiva dos sons, redes móveis reais, publicação no Fly.io (o arquivo `fly.toml` não foi executado).
 
 ## Capturas
 

@@ -108,6 +108,9 @@
             "width": 1920,
             "height": 1080
           },
+          "proxy": {
+            "server": "http://127.0.0.1:38541"
+          },
           "launchOptions": {
             "executablePath": "/opt/pw-browsers/chromium",
             "args": [
@@ -172,12 +175,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4914,
+                  "duration": 4806,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-28T23:20:36.084Z",
+                  "startTime": "2026-12-29T13:19:08.060Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -197,30 +200,46 @@
           "tests": [
             {
               "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "defina REGNUM_RESTART com o comando que reinicia o servidor",
+                  "location": {
+                    "file": "/home/user/regnum/e2e/publicado.spec.ts",
+                    "line": 30,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
               "projectId": "publicado",
               "projectName": "publicado",
               "results": [
                 {
                   "workerIndex": 1,
                   "parallelIndex": 1,
-                  "status": "passed",
-                  "duration": 4289,
+                  "status": "skipped",
+                  "duration": 3,
                   "errors": [],
                   "stdout": [],
-                  "stderr": [
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T13:19:08.070Z",
+                  "annotations": [
                     {
-                      "text": " Container regnumt-app-1 Restarting \n Container regnumt-app-1 Started \n"
+                      "type": "skip",
+                      "description": "defina REGNUM_RESTART com o comando que reinicia o servidor",
+                      "location": {
+                        "file": "/home/user/regnum/e2e/publicado.spec.ts",
+                        "line": 30,
+                        "column": 8
+                      }
                     }
                   ],
-                  "retry": 0,
-                  "startTime": "2026-12-28T23:20:36.094Z",
-                  "annotations": [],
                   "attachments": []
                 }
               ],
-              "status": "expected"
+              "status": "skipped"
             }
           ],
           "id": "ae1b8b46c539b147c0a7-d59e188627407fb25ec8",
@@ -233,10 +252,10 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-28T23:20:35.757Z",
-    "duration": 5505.922,
-    "expected": 2,
-    "skipped": 0,
+    "startTime": "2026-12-29T13:19:07.717Z",
+    "duration": 5446.239,
+    "expected": 1,
+    "skipped": 1,
     "unexpected": 0,
     "flaky": 0
   }

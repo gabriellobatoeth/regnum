@@ -11,7 +11,7 @@ Atualizado em 28/12/2026. **Pronto** significa implementado e exercitado; a evid
 | 5. Interface, animações, som | Parcial: sons verificados por medição, não por audição |
 | 6. IA, análise, modalidades | Pronto |
 | 7. Otimização, responsividade, testes | Parcial: falta medir FPS em placas de vídeo reais e testar em Safari, Firefox e aparelhos físicos |
-| 8. Publicação e validação externa | **Pendente:** depende de uma conta de hospedagem. Arquivos prontos e pilha validada em contêineres |
+| 8. Publicação e validação externa | Concluída em 29/12/2026: https://regnum-10e6.onrender.com (Render, plano gratuito) |
 
 ## Funcionalidades
 
@@ -35,7 +35,7 @@ Atualizado em 28/12/2026. **Pronto** significa implementado e exercitado; a evid
 | Volumes independentes e silenciar | Pronto |
 | Modo de concentração, tela cheia, painéis recolhíveis | Pronto |
 | Interface em português, textos isolados para tradução | Pronto. Só o português existe |
-| URL pública | Pendente |
+| URL pública | https://regnum-10e6.onrender.com |
 
 ## Limitações conhecidas
 

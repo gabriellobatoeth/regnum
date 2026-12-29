@@ -13,7 +13,7 @@ export default defineConfig({
   use: { baseURL: 'http://localhost:8091', locale: 'pt-BR', trace: 'off', screenshot: 'only-on-failure' },
   projects: [
     { name: 'mesa', testMatch: /mesa\..*\.spec\.ts/, use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 760 }, launchOptions: { executablePath, args: FLAT } } },
-    { name: 'publicado', testMatch: /publicado\.spec\.ts/, use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 760 }, launchOptions: { executablePath, args: FLAT } } },
+    { name: 'publicado', testMatch: /publicado\.spec\.ts/, use: { ...devices['Desktop Chrome'], proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined, viewport: { width: 1280, height: 760 }, launchOptions: { executablePath, args: FLAT } } },
     { name: 'salao', testMatch: /salao\.spec\.ts/, timeout: 150_000, use: { ...devices['Desktop Chrome'], viewport: { width: 960, height: 600 }, launchOptions: { executablePath, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } } },
   ],
   webServer: process.env.REGNUM_URL ? undefined : {
