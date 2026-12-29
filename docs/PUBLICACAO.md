@@ -51,7 +51,7 @@ O Caddy obtém e renova o certificado HTTPS.
 
 ## Código-fonte
 
-A GPL-3.0 exige oferecer o código a quem recebe o jogo, e abrir a página já é recebê-lo. Informe o endereço do repositório público em `VITE_SOURCE_URL` **na compilação** (no Render, em **Environment**, seguido de nova publicação; no Fly, em `[build.args]`; na VPS, no `.env`). O link aparece em "Licenças e créditos".
+A GPL-3.0 exige oferecer o código a quem recebe o jogo, e abrir a página já é recebê-lo. Informe o endereço do repositório público em `VITE_SOURCE_URL` **na compilação** (no Render, já está em `render.yaml`; no Fly, em `[build.args]`; na VPS, no `.env`). O link aparece em "Licenças e créditos".
 
 ## Validar depois de publicar
 
