@@ -5,9 +5,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { io, type Socket } from 'socket.io-client';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { Ack, ActionInput, ClientEvents, FullState, SeatCredentials, ServerEvents, UpdateState } from '@regnum/shared';
+import type { Ack, Action, ActionInput, ClientEvents, FullState, SeatCredentials, ServerEvents, UpdateState } from '@regnum/shared';
 import { buildApp } from '../src/app.ts';
 import { loadConfig, type Config } from '../src/config.ts';
+import { SqliteStore } from '../src/persistence/sqlite.ts';
+import { RoomManager } from '../src/rooms/RoomManager.ts';
 
 /** Servidor HTTP/WebSocket real em porta efêmera, com clientes Socket.IO reais. */
 type Client = Socket<ServerEvents, ClientEvents>;
@@ -104,6 +106,70 @@ describe('sala e convite', () => {
     expect(await attempt({ roomId: host.roomId })).toBe('unauthorized');
     expect(await attempt({ roomId: host.roomId, token: host.token }, { origin: 'https://malicioso.example' })).not.toBe('conectou');
     expect(await attempt({ roomId: host.roomId, token: host.token })).toBe('conectou');
+  });
+});
+
+describe('troca de versão com as duas instâncias no ar', () => {
+  /** A nova inicia com a partida em andamento; os lances seguintes ainda chegam à antiga. */
+  async function handover() {
+    const sqlitePath = join(mkdtempSync(join(tmpdir(), 'regnum-')), 'troca.db');
+    cleanups.push(() => rmSync(sqlitePath, { force: true }));
+    const old = await serve({ sqlitePath });
+    const game = await pair(old.url);
+    await game.a.move('e2e4'); await game.b.until((s) => s.ply === 1);
+    const next = await serve({ sqlitePath });
+    return { old, next, ...game };
+  }
+  it('lances feitos na antiga depois que a nova iniciou não se perdem', async () => {
+    const { old, next, a, b, host, guest } = await handover();
+    await b.move('e7e5'); await a.until((s) => s.ply === 2);
+    await a.move('g1f3'); await b.until((s) => s.ply === 3);
+    const seen = b.state.rev;
+    await old.stop();
+    const [a2, b2] = [new Player(next.url, host), new Player(next.url, guest)];
+    await Promise.all([a2.ready(), b2.ready()]);
+    expect(b2.state.moves.map((m) => m.san)).toEqual(['e4', 'e5', 'Nf3']);
+    expect(b2.state.rev).toBeGreaterThan(seen); // o navegador descarta estados com revisão menor
+    expect(await b2.move('b8c6')).toMatchObject({ ok: true });
+    await a2.until((s) => s.ply === 4);
+  });
+  it('quem já entrou na nova recebe os lances quando o adversário chega da antiga', async () => {
+    const { old, next, a, b, host, guest } = await handover();
+    const early = new Player(next.url, guest); // atualizou a página durante a troca
+    await early.ready();
+    await b.move('e7e5'); await a.until((s) => s.ply === 2);
+    await a.move('g1f3'); await b.until((s) => s.ply === 3);
+    await old.stop();
+    const a2 = new Player(next.url, host);
+    await a2.ready();
+    await early.until((s) => s.ply === 3);
+    expect(await early.move('b8c6')).toMatchObject({ ok: true });
+    await a2.until((s) => s.ply === 4);
+  });
+  it('a nova não declara queda de seta com um relógio atrasado', async () => {
+    const store = new SqliteStore(':memory:');
+    await store.init();
+    const calls: string[] = [];
+    const manager = () => new RoomManager(store, { ...loadConfig(), startDelayMs: 0 }, {
+      onTimeout: () => calls.push('seta'), onReload: () => calls.push('atualizada'), onExpire: () => {}, onPersistError: (e) => { throw e; },
+    });
+    const old = manager();
+    const host = old.create('Ana', 'w', { initial: 600, increment: 0 })!;
+    const room = (await old.get(host.roomId))!;
+    old.join(room, 'Beto');
+    const act = (c: 'w' | 'b', a: ActionInput) => { expect(room.act(c, { ...a, id: randomUUID() } as Action, Date.now())).toMatchObject({ ok: true }); old.commit(room); };
+    act('w', { type: 'ready', ready: true }); act('b', { type: 'ready', ready: true });
+    act('w', { type: 'move', game: 1, ply: 1, from: 'e2', to: 'e4' });
+    room.clock = { ...room.clock, b: 250 }; old.commit(room); // pretas quase sem tempo quando a nova inicia
+    await new Promise((r) => setTimeout(r, 30));
+    const next = manager();
+    expect(await next.start()).toBe(1);
+    act('b', { type: 'move', game: 1, ply: 2, from: 'e7', to: 'e5' });
+    await new Promise((r) => setTimeout(r, 900));
+    const seen = (await next.get(host.roomId))!;
+    expect(calls).toEqual(['atualizada']);
+    expect([seen.outcome, seen.match.ply]).toEqual([null, 2]);
+    await old.stop(); await next.stop(); await store.close();
   });
 });
 

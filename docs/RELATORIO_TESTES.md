@@ -1,11 +1,11 @@
 # Relatório de testes
 
-Execução de 28 e 29/12/2026. As suítes de contêineres, carga, 3D e pacotes rodaram antes da última mudança, que afeta só a origem do IP no limite de requisições; as demais rodaram depois dela. Ambiente: Linux, 4 núcleos, sem GPU, Node 22, Chromium do Playwright. Resultados brutos em `docs/testes/*.json`.
+Execução de 28 e 29/12/2026. As suítes de contêineres, carga, 3D e pacotes rodaram antes das últimas mudanças no servidor (origem do IP no limite de requisições e troca de versão com partida em andamento); as demais rodaram depois delas. Ambiente: Linux, 4 núcleos, sem GPU, Node 22, Chromium do Playwright. Resultados brutos em `docs/testes/*.json`.
 
 | Suíte | Resultado | O que usa |
 |---|---|---|
 | Tipos (`npm run typecheck`) | Sem erros | |
-| Regras, relógios, servidor, cliente (`npm test`) | 113 de 113 | PostgreSQL 16 real e SQLite |
+| Regras, relógios, servidor, cliente (`npm test`) | 116 de 116 | PostgreSQL 16 real e SQLite |
 | Ponta a ponta, modo 2D | 36 de 36 | Dois ou três navegadores isolados |
 | Ponta a ponta, modo 3D | 5 de 5 | WebGL 2 por software |
 | Pilha de produção em contêineres | 2 de 2 | `docker-compose.yml` entregue: Caddy (HTTPS e WSS), aplicação, PostgreSQL |

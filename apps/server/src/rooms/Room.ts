@@ -326,18 +326,35 @@ export class Room {
   static restore(s: RoomSnapshot, opts: RoomOptions, now: number): Room {
     const host = s.seats[s.hostColor]!;
     const room = new Room({ id: s.id, timeControl: s.timeControl, hostColor: s.hostColor, host, now: s.createdAt }, opts);
-    room.seats = s.seats;
-    room.phase = s.phase;
-    room.game = s.game;
-    room.rev = s.rev;
-    room.updatedAt = s.updatedAt;
-    room.outcome = s.outcome;
-    room.startedAt = s.startedAt;
-    room.endedAt = s.endedAt;
-    room.match = Match.replay(new Match().initialFen, s.moves);
-    room.match.history.forEach((m, i) => { const c = s.moves[i]!.clock; if (c !== undefined) m.clock = c; });
-    room.clock = s.clock.running ? { ...s.clock, since: Math.max(now, s.clock.since) } : s.clock;
-    room.disconnectedAt = { host: now, guest: now };
+    room.adopt(s, now);
     return room;
+  }
+
+  /** O registro gravado está adiante desta cópia? Compara o andamento da partida, e não `rev`, que conexões também incrementam. */
+  isBehind(s: RoomSnapshot): boolean {
+    if (s.game !== this.game) return s.game > this.game;
+    if (s.moves.length !== this.match.ply) return s.moves.length > this.match.ply;
+    if (s.outcome || this.outcome) return !!s.outcome && !this.outcome;
+    const order: RoomPhase[] = ['waiting', 'lobby', 'playing', 'finished'];
+    return order.indexOf(s.phase) > order.indexOf(this.phase);
+  }
+
+  /** Assume o estado gravado, preservando as conexões atuais. */
+  adopt(s: RoomSnapshot, now: number): void {
+    this.seats = s.seats;
+    this.hostColor = s.hostColor;
+    this.phase = s.phase;
+    this.game = s.game;
+    this.rev = Math.max(this.rev, s.rev);
+    this.updatedAt = s.updatedAt;
+    this.outcome = s.outcome;
+    this.startedAt = s.startedAt;
+    this.endedAt = s.endedAt;
+    this.match = Match.replay(new Match().initialFen, s.moves);
+    this.match.history.forEach((m, i) => { const c = s.moves[i]!.clock; if (c !== undefined) m.clock = c; });
+    this.clock = s.clock.running ? { ...s.clock, since: Math.max(now, s.clock.since) } : s.clock;
+    this.drawOffer = this.rematchOffer = null;
+    this.lastDrawOffer = { w: -Infinity, b: -Infinity };
+    for (const id of ['host', 'guest'] as const) this.disconnectedAt[id] = this.connections[id] > 0 ? null : now;
   }
 }

@@ -7,9 +7,17 @@ import { Room, type RoomOptions } from './Room.ts';
 export interface ManagerHooks {
   /** O estado mudou por ação do tempo (queda de seta), sem ação de jogador. */
   onTimeout(room: Room): void;
+  /** O estado foi substituído pelo que outra instância gravou. */
+  onReload(room: Room): void;
   onExpire(room: Room): void;
   onPersistError(error: unknown): void;
 }
+
+/**
+ * Numa troca de versão sem interrupção, a instância antiga segue aceitando lances por um tempo depois de esta iniciar.
+ * Nesse intervalo, a cópia em memória pode estar atrasada, e o banco tem a palavra final.
+ */
+const HANDOVER_MS = 5 * 60_000;
 
 /** Ciclo de vida das salas: criação, reidratação, temporizadores, persistência e expiração. */
 export class RoomManager {
@@ -20,6 +28,8 @@ export class RoomManager {
   private dirty = new Set<string>();
   private archived = new Set<string>();
   private sweeper: NodeJS.Timeout | null = null;
+  private startedAt = Date.now();
+  private stopped = false;
 
   constructor(private store: Store, private opts: RoomOptions & { maxRooms: number }, private hooks: ManagerHooks) {}
 
@@ -57,7 +67,7 @@ export class RoomManager {
 
   async get(id: string): Promise<Room | null> {
     const live = this.rooms.get(id);
-    if (live) return live;
+    if (live) { await this.catchUp(live); return this.rooms.get(id) ?? live; }
     // Duas requisições simultâneas pela mesma sala precisam receber a mesma instância.
     let pending = this.loading.get(id);
     if (!pending) {
@@ -73,6 +83,16 @@ export class RoomManager {
       this.loading.set(id, pending);
     }
     return pending;
+  }
+
+  private async catchUp(room: Room): Promise<void> {
+    if (Date.now() - this.startedAt > HANDOVER_MS) return;
+    const stored = await this.store.load(room.id);
+    if (!stored || !room.isBehind(stored)) return;
+    room.adopt(stored, Date.now());
+    if (room.outcome) this.archived.add(`${room.id}:${room.game}`);
+    this.schedule(room);
+    this.hooks.onReload(room);
   }
 
   summary(room: Room): RoomSummary {
@@ -95,11 +115,15 @@ export class RoomManager {
     this.timers.delete(room.id);
     const ms = room.nextFlagIn(Date.now());
     if (ms === null) return;
-    this.timers.set(room.id, setTimeout(() => {
-      this.timers.delete(room.id);
-      if (room.checkFlag(Date.now())) { this.commit(room); this.hooks.onTimeout(room); }
-      else this.schedule(room);
-    }, Math.min(ms, 2 ** 31 - 1)));
+    this.timers.set(room.id, setTimeout(() => void this.flag(room), Math.min(ms, 2 ** 31 - 1)));
+  }
+
+  private async flag(room: Room): Promise<void> {
+    this.timers.delete(room.id);
+    await this.catchUp(room).catch(this.hooks.onPersistError); // a seta pode ter caído só nesta cópia
+    if (this.stopped || this.rooms.get(room.id) !== room) return;
+    if (room.checkFlag(Date.now())) { this.commit(room); this.hooks.onTimeout(room); }
+    else this.schedule(room);
   }
 
   /** Escrita serial por sala: gravações concorrentes são fundidas na mais recente. */
@@ -156,6 +180,7 @@ export class RoomManager {
   }
 
   async stop(): Promise<void> {
+    this.stopped = true;
     if (this.sweeper) clearInterval(this.sweeper);
     for (const t of this.timers.values()) clearTimeout(t);
     this.timers.clear();

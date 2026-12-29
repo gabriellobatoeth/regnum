@@ -30,6 +30,7 @@ export async function buildApp(cfg: Config, injected?: Store) {
   const realtime = createRealtime(app.server as HttpServer, () => manager, cfg, (msg, extra) => app.log.warn(extra ?? {}, msg));
   manager = new RoomManager(store, cfg, {
     onTimeout: (room) => realtime.broadcast(room, 'update'),
+    onReload: (room) => realtime.broadcast(room, 'state'),
     onExpire: (room) => realtime.closeRoom(room),
     onPersistError: (err) => app.log.error({ err }, 'falha de persistência'),
   });

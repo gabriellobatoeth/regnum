@@ -4,7 +4,7 @@ O jogo é um único processo Node que entrega o site, a API e o WebSocket no mes
 
 ## Onde está hoje
 
-https://regnum-10e6.onrender.com, no plano gratuito do Render, desde 29/12/2026. **O banco gratuito expira em 28/01/2027.** Cada envio ao ramo `main` publica uma nova versão e reinicia o servidor.
+https://regnum-10e6.onrender.com, no plano gratuito do Render, desde 29/12/2026. **O banco gratuito expira em 28/01/2027.** O repositório entrou no Render como público, sem a conta do GitHub conectada; por isso, enviar código ao `main` **não** publica sozinho. Use **Manual Deploy → Deploy latest commit** no painel. Partidas em andamento continuam na versão nova.
 
 ## Opções de hospedagem
 
