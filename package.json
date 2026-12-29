@@ -1,0 +1,41 @@
+{
+  "name": "regnum",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REGNUM — The Art of Strategy. Xadrez 3D medieval com multiplayer em tempo real.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:server dev:web",
+    "dev:server": "npm run dev -w @regnum/server",
+    "dev:web": "npm run dev -w @regnum/web",
+    "build": "npm run build -w @regnum/web && npm run build -w @regnum/server",
+    "build:preview": "node tools/previa.mjs",
+    "start": "node apps/server/dist/index.js",
+    "typecheck": "tsc -p packages/shared --noEmit && tsc -p apps/server --noEmit && tsc -p apps/web --noEmit && tsc -p tsconfig.tests.json",
+    "test": "vitest run",
+    "test:unit": "vitest run --project shared --project web",
+    "test:server": "vitest run --project server",
+    "test:e2e": "playwright test --project mesa --project salao --trace off",
+    "test:publicado": "playwright test --project publicado --trace off"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@playwright/test": "1.66.1",
+    "ktx2-encoder": "^0.6.0",
+    "meshoptimizer": "^1.3.0",
+    "npm-run-all": "^4.1.5",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

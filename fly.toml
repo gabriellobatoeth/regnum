@@ -1,0 +1,35 @@
+# fly launch --copy-config --no-deploy && fly volumes create dados --size 1 && fly deploy
+app = "regnum"
+primary_region = "gru"
+kill_signal = "SIGTERM"
+kill_timeout = "15s"
+
+[build.args]
+  VITE_SOURCE_URL = ""
+
+[env]
+  TRUST_PROXY = "1"
+  SQLITE_PATH = "/data/regnum.db"
+
+[mounts]
+  source = "dados"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  min_machines_running = 1
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 800
+    hard_limit = 1000
+  [[http_service.checks]]
+    path = "/api/health"
+    interval = "30s"
+    timeout = "4s"
+    grace_period = "15s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

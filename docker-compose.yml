@@ -1,0 +1,24 @@
+# VPS própria: `docker compose up -d --build`. O Caddy emite e renova o certificado HTTPS de DOMAIN.
+services:
+  app:
+    build: { context: ., args: { VITE_SOURCE_URL: "${VITE_SOURCE_URL:-}" } }
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://regnum:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}@db:5432/regnum
+      TRUST_PROXY: "1"
+    depends_on: { db: { condition: service_healthy } }
+    stop_grace_period: 15s
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: regnum, POSTGRES_DB: regnum, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U regnum"], interval: 5s, timeout: 3s, retries: 12 }
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN:?defina DOMAIN no .env} --to app:8080
+    ports: ["80:80", "443:443"]
+    volumes: [caddy:/data]
+    depends_on: [app]
+volumes: { db: {}, caddy: {} }

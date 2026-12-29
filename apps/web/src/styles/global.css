@@ -1,0 +1,29 @@
+@import '@fontsource/cinzel/latin-400.css';
+@import '@fontsource/cinzel/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+@import '@fontsource-variable/inter/index.css';
+
+:root {
+  --obsidian: #101113; --gold: #c6a66b; --ivory: #e8dfcd; --green: #163c32; --wine: #541f2b; --walnut: #39271f;
+  --text: #e8dfcd; --muted: #aba28f; --line: rgb(198 166 107 / .24); --line-strong: rgb(198 166 107 / .55);
+  --panel: rgb(16 17 19 / .86); --field: rgb(232 223 205 / .05); --hover: rgb(232 223 205 / .07);
+  --display: 'Cinzel', 'Times New Roman', serif; --editorial: 'Cormorant Garamond', Georgia, serif; --ui: 'Inter Variable', system-ui, sans-serif;
+  --safe-t: env(safe-area-inset-top, 0px); --safe-r: env(safe-area-inset-right, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { background: #0b0b0c; color: var(--text); font: 400 15px/1.5 var(--ui); overflow: hidden; overscroll-behavior: none; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: var(--gold); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+::selection { background: rgb(198 166 107 / .35); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgb(198 166 107 / .28); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

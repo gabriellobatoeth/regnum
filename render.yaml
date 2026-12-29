@@ -1,0 +1,18 @@
+# Render Blueprint: Dashboard → New → Blueprint → selecione o repositório.
+services:
+  - type: web
+    name: regnum
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    maxShutdownDelaySeconds: 30
+    envVars:
+      - { key: VITE_SOURCE_URL, sync: false } # endereço público do repositório
+      - { key: TRUST_PROXY, value: "1" }
+      - key: DATABASE_URL
+        fromDatabase: { name: regnum-db, property: connectionString }
+databases:
+  - name: regnum-db
+    plan: free
+    databaseName: regnum
+    postgresMajorVersion: "16"

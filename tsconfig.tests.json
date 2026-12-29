@@ -1,0 +1,22 @@
+{
+  "extends": "./apps/web/tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "node",
+      "vite/client"
+    ],
+    "noEmit": true,
+    "paths": {
+      "@/*": [
+        "./apps/web/src/*"
+      ]
+    }
+  },
+  "include": [
+    "e2e",
+    "apps/web/test",
+    "apps/web/build",
+    "playwright.config.ts",
+    "vitest.config.ts"
+  ]
+}

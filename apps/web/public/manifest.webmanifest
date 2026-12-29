@@ -1,0 +1,2 @@
+{ "name": "REGNUM — The Art of Strategy", "short_name": "REGNUM", "start_url": "/", "display": "standalone", "background_color": "#101113", "theme_color": "#101113", "lang": "pt-BR",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

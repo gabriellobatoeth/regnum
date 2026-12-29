@@ -1,0 +1,20 @@
+.stage { position: absolute; display: grid; place-items: center; }
+.frame { position: relative; box-sizing: border-box; background: #2a1c15; box-shadow: 0 0 0 1px #0b0a09, 0 0 0 2px rgb(198 166 107 / .38), 0 22px 60px rgb(0 0 0 / .55); }
+.frame[data-coords='true'] { padding: 20px; }
+.frame[data-coords='false'] { padding: 5px; }
+.grid { position: relative; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); width: 100%; height: 100%; outline: 1px solid rgb(198 166 107 / .55); touch-action: none; user-select: none; -webkit-user-select: none; }
+.square { position: relative; appearance: none; border: 0; padding: 0; margin: 0; border-radius: 0; background: #d9cfbb url('@/assets/textures/flat_ivory.webp') var(--at, 0 0) / 420% ; cursor: inherit; outline: none; }
+.dark { background: #4b4a48 url('@/assets/textures/flat_nero.webp') var(--at, 0 0) / 420%; }
+.last::before { content: ''; position: absolute; inset: 0; background: rgb(184 138 66 / .42); }
+.selected::before { content: ''; position: absolute; inset: 0; background: rgb(184 138 66 / .5); box-shadow: inset 0 0 0 2px #e3b970; }
+.check::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgb(122 22 34 / .95) 25%, rgb(84 31 43 / .55) 85%); }
+.legal::after { content: ''; position: absolute; inset: 0; margin: auto; width: 24%; height: 24%; border-radius: 50%; background: #a97d3e; box-shadow: 0 0 0 2px rgb(16 17 19 / .28); }
+.capture::after { content: ''; position: absolute; inset: 3px; border: 3px solid #b98a45; }
+.hover { box-shadow: inset 0 0 0 2px rgb(227 185 112 / .9); }
+.square:focus-visible { box-shadow: inset 0 0 0 3px #e3b970, inset 0 0 0 5px #101113; }
+.pieces { position: absolute; inset: 0; pointer-events: none; }
+.piece { position: absolute; width: 12.5%; height: 12.5%; will-change: transform; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .38)); }
+.piece svg { display: block; width: 100%; height: 100%; }
+.dragging { z-index: 5; filter: drop-shadow(0 10px 9px rgb(0 0 0 / .5)); }
+.dragging svg { transform: scale(1.12); }
+.coord { position: absolute; display: grid; place-items: center; font: 500 11px/1 var(--display); color: rgb(198 166 107 / .85); pointer-events: none; }

@@ -1,0 +1,353 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/regnum/node_modules/.bin/playwright",
+      "test",
+      "--project",
+      "salao",
+      "--trace",
+      "off"
+    ],
+    "configFile": "/home/user/regnum/playwright.config.ts",
+    "rootDir": "/home/user/regnum/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/user/regnum/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "mesa",
+        "name": "mesa",
+        "testDir": "/home/user/regnum/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/mesa\\..*\\.spec\\.ts/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/home/user/regnum/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "publicado",
+        "name": "publicado",
+        "testDir": "/home/user/regnum/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/publicado\\.spec\\.ts/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/home/user/regnum/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "salao",
+        "name": "salao",
+        "testDir": "/home/user/regnum/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/salao\\.spec\\.ts/"
+        ],
+        "timeout": 150000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/user/regnum/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "salao",
+        "testDir": "/home/user/regnum/e2e",
+        "snapshotDir": "/home/user/regnum/e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 150000,
+        "use": {
+          "baseURL": "http://localhost:8091",
+          "locale": "pt-BR",
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "viewport": {
+            "width": 960,
+            "height": 600
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "launchOptions": {
+            "executablePath": "/opt/pw-browsers/chromium",
+            "args": [
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader",
+              "--ignore-gpu-blocklist"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "salao"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "docs/testes/salao.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node apps/server/dist/index.js",
+      "port": 8091,
+      "reuseExistingServer": false,
+      "env": {
+        "PORT": "8091",
+        "SQLITE_PATH": "./test-results/e2e.db",
+        "START_DELAY_MS": "700",
+        "CREATE_PER_MINUTE": "1000",
+        "JOIN_PER_MINUTE": "1000",
+        "ABANDON_GRACE_PERCENT": "5",
+        "LOG_LEVEL": "warn"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "salao.spec.ts",
+      "file": "salao.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "cena 3D carrega sem erros, aceita clique e arraste e troca de câmera",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "salao",
+              "projectName": "salao",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 34064,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T23:22:09.260Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3bb7c5b92452f24aa6a-92eb4bc3aba302f57d0b",
+          "file": "salao.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "online: um jogador no 3D e outro no 2D, cada um com sua orientação",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "salao",
+              "projectName": "salao",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 14002,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T23:22:09.161Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3bb7c5b92452f24aa6a-3f2953b01a8fafe90bb5",
+          "file": "salao.spec.ts",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "toque no 3D em celular; dois dedos não movem peças",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "salao",
+              "projectName": "salao",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7719,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T23:22:23.330Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3bb7c5b92452f24aa6a-963c1617a4bbbb512fb5",
+          "file": "salao.spec.ts",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "predefinições gráficas e resolução mudam a renderização sem erros",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "salao",
+              "projectName": "salao",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 33928,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T23:22:31.055Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3bb7c5b92452f24aa6a-acb5c3430b45c2ce01e6",
+          "file": "salao.spec.ts",
+          "line": 77,
+          "column": 1
+        },
+        {
+          "title": "perda do contexto gráfico: o 2D assume com a partida intacta",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "salao",
+              "projectName": "salao",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7568,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-28T23:22:43.490Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3bb7c5b92452f24aa6a-4f6b0bf9b7aa3c3da8f9",
+          "file": "salao.spec.ts",
+          "line": 93,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-28T23:22:08.453Z",
+    "duration": 56708.54,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

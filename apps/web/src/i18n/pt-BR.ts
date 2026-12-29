@@ -1,0 +1,81 @@
+import { GAME_RETENTION_DAYS } from '@regnum/shared';
+
+export const ptBR = {
+  brand: { name: 'REGNUM', tagline: 'The Art of Strategy' },
+  common: {
+    back: 'Voltar', close: 'Fechar', cancel: 'Cancelar', confirm: 'Confirmar', copy: 'Copiar', copied: 'Copiado', loading: 'Carregando',
+    white: 'Brancas', black: 'Pretas', random: 'Aleatória', you: 'Você', on: 'Ativado', off: 'Desativado', continue: 'Continuar', menu: 'Menu',
+  },
+  home: {
+    create: 'Criar partida online', createHint: 'Gere um convite e jogue por link',
+    join: 'Entrar em partida', ai: 'Jogar contra o computador', local: 'Jogar localmente', analysis: 'Analisar partida', settings: 'Configurações',
+    resume: 'Retomar partida em andamento', credits: 'Licenças e créditos', sound: 'Som',
+  },
+  loading: { hall: 'Preparando o salão', light: 'Acendendo as velas', pieces: 'Dispondo as peças', skip: 'Jogar em 2D' },
+  setup: {
+    onlineTitle: 'Nova partida', onlineLead: 'Defina as condições. O convite é gerado em seguida.',
+    nickname: 'Seu nome', nicknamePlaceholder: 'Como deseja ser chamado', color: 'Suas peças', time: 'Controle de tempo',
+    bullet: 'Bullet', blitz: 'Blitz', rapid: 'Rapid', classical: 'Clássico', unlimited: 'Sem limite', custom: 'Personalizado',
+    minutes: 'Minutos por jogador', increment: 'Acréscimo por lance (s)',
+    createInvite: 'Criar convite', creating: 'Criando a sala', start: 'Começar partida',
+    aiTitle: 'Contra o computador', aiLead: 'Stockfish, executado no seu próprio dispositivo.', level: 'Nível',
+    localTitle: 'Partida local', localLead: 'Dois jogadores, um tabuleiro.', whiteName: 'Nome das brancas', blackName: 'Nome das pretas',
+    autoFlip: 'Girar o tabuleiro a cada lance',
+    joinTitle: 'Entrar em partida', joinLead: 'Cole o link de convite que você recebeu.', invite: 'Link ou código do convite', joinCta: 'Entrar', badInvite: 'Este convite não é válido.',
+    analysisTitle: 'Análise livre', analysisLead: 'Comece do zero ou importe uma posição FEN ou uma partida PGN.', fen: 'FEN ou PGN', analysisCta: 'Abrir análise', emptyBoard: 'Posição inicial', badFen: 'Não foi possível ler esta posição.',
+  },
+  levels: {
+    beginner: 'Iniciante', intermediate: 'Intermediário', advanced: 'Avançado', expert: 'Especialista', master: 'Mestre',
+    beginnerHint: 'Comete erros e perdoa os seus', intermediateHint: 'Jogador casual de clube', advancedHint: 'Pune descuidos táticos', expertHint: 'Precisão de competição', masterHint: 'Força máxima neste dispositivo',
+  },
+  room: {
+    inviteTitle: 'Convite pronto', inviteLead: 'Envie este link ao seu adversário. Ele vale para uma única pessoa.', copyInvite: 'Copiar convite', share: 'Compartilhar',
+    waiting: 'Aguardando o adversário', youArePlaying: 'Você joga de', invitedBy: 'convida você para uma partida', enterName: 'Informe seu nome para ocupar a cadeira.', sit: 'Aceitar convite',
+    lobbyTitle: 'Mesa posta', lobbyLead: 'A partida começa quando os dois confirmarem.', ready: 'Estou pronto', notReady: 'Aguarde, não estou pronto', isReady: 'Pronto', isWaiting: 'Aguardando',
+    full: 'Esta sala já está completa', fullLead: 'O convite já foi usado. Peça um novo link ao anfitrião.', notFound: 'Sala não encontrada', notFoundLead: 'O convite pode ter expirado ou o link está incompleto.',
+    startsIn: 'A partida começa em', host: 'Anfitrião', guest: 'Convidado', shareText: 'Você foi convidado para uma partida de xadrez em REGNUM.', cancel: 'Cancelar e voltar', expired: 'Esta sala expirou', connecting: 'Conectando à sala', emptySeat: 'Cadeira livre',
+  },
+  game: {
+    yourTurn: 'Sua vez', opponentTurn: 'Vez do adversário', turnOf: 'Vez das', thinking: 'O computador está pensando', check: 'Xeque',
+    moves: 'Lances', noMoves: 'Nenhum lance ainda', captured: 'Peças capturadas', resign: 'Abandonar', offerDraw: 'Propor empate', drawOffered: 'Empate proposto', claimDraw: 'Reivindicar empate',
+    claimThreefold: 'A posição se repetiu três vezes.', claimFifty: 'Cinquenta lances sem captura ou avanço de peão.',
+    drawOfferFrom: 'propõe empate', accept: 'Aceitar', decline: 'Recusar', resignConfirm: 'Abandonar a partida?', resignConfirmLead: 'A vitória será atribuída ao adversário.',
+    drawConfirm: 'Encerrar em empate?', drawConfirmLead: 'Os dois jogadores precisam estar de acordo.', agree: 'Estamos de acordo', leaveConfirm: 'Sair da partida?', leaveSavedLead: 'A partida fica guardada neste dispositivo e pode ser retomada pelo menu.', leaveOnlineLead: 'O relógio continua correndo. Você poderá voltar pelo mesmo link.', leave: 'Sair',
+    connected: 'Conectado', disconnected: 'Sem conexão', reconnecting: 'Reconectando', reconnectingLead: 'Sua partida está preservada no servidor.', opponentAway: 'perdeu a conexão', opponentAwayLead: 'O relógio continua correndo.', claimIn: 'Vitória disponível em', claimWin: 'Reivindicar vitória',
+    camera: 'Câmera', sound: 'Som', muted: 'Som desativado', fullscreen: 'Tela cheia', focus: 'Modo de concentração', exitFocus: 'Sair da concentração', flip: 'Girar tabuleiro', resetCamera: 'Reposicionar câmera', settings: 'Configurações', menu: 'Menu', hidePanel: 'Recolher painel', showPanel: 'Mostrar painel', undo: 'Desfazer', more: 'Mais ações',
+    first: 'Início', prev: 'Lance anterior', next: 'Próximo lance', last: 'Posição atual', browsing: 'Revendo a partida', backToLive: 'Voltar ao lance atual', skipIntro: 'Pular introdução', promotion: 'Escolha a nova peça', startsIn: 'As brancas jogam em', reconnectIn: 'Aguardando reconexão', material: 'Vantagem material', panel: 'Painel da partida', actions: 'Ações da partida', opponentDraw: 'Proposta de empate',
+  },
+  cameras: { player: 'Jogador', strategic: 'Estratégica', top: 'Superior', free: 'Cinematográfica', flat: 'Tabuleiro 2D' },
+  preview: { title: 'Prévia sem servidor', lead: 'Esta página mostra o jogo sem o servidor de partidas. Salas e convites funcionam na versão publicada em hospedagem própria. Aqui você pode jogar contra o computador, localmente ou analisar.', pgnCopied: 'PGN copiado para a área de transferência.' },
+  pieces: { p: 'Peão', n: 'Cavalo', b: 'Bispo', r: 'Torre', q: 'Dama', k: 'Rei' },
+  end: {
+    victory: 'Vitória', defeat: 'Derrota', draw: 'Empate', whiteWins: 'Vitória das brancas', blackWins: 'Vitória das pretas',
+    reasons: {
+      checkmate: 'por xeque-mate', stalemate: 'por afogamento', 'dead-position': 'por posição morta', fivefold: 'pela quinta repetição da posição', seventyfive: 'pela regra dos 75 lances',
+      threefold: 'por tripla repetição', fifty: 'pela regra dos 50 lances', agreement: 'por acordo', resignation: 'por abandono', timeout: 'no tempo',
+      'timeout-insufficient': 'por tempo esgotado contra material insuficiente', abandonment: 'por desconexão do adversário',
+    },
+    again: 'Jogar novamente', rematch: 'Pedir revanche', rematchSent: 'Revanche pedida', rematchAccept: 'Aceitar revanche', rematchFrom: 'pede revanche', analyse: 'Analisar partida', exportPgn: 'Exportar PGN', menu: 'Voltar ao menu', score: 'Placar', view: 'Ver o tabuleiro',
+  },
+  credits: {
+    title: 'Licenças e créditos',
+    lead: 'Peças, tabuleiro, salão, texturas, iluminação e sons foram criados para este projeto por geração procedural. Nenhum modelo, imagem ou gravação de terceiros foi utilizado.',
+    engine: 'O modo contra o computador e a análise usam o Stockfish 19, sem modificações, sob a licença GPL-3.0. Ele roda em um processo separado do navegador.',
+    engineLicense: 'Texto da GPL-3.0', gameSource: 'Código-fonte do REGNUM', engineSource: 'Código-fonte do Stockfish', fonts: 'Tipografia: Cinzel, Cormorant Garamond e Inter, sob a SIL Open Font License 1.1.',
+    libs: 'Bibliotecas: React, Three.js, React Three Fiber, postprocessing, Zustand, Socket.IO e chess.js, sob licenças MIT, Zlib e BSD.',
+    privacy: 'Privacidade', privacyText: `O servidor guarda apenas o nome que você informa e os lances da partida, apagados automaticamente em até ${GAME_RETENTION_DAYS} dias. Suas preferências ficam neste navegador. Não há cadastro, publicidade nem rastreamento.`,
+  },
+  analysis: { title: 'Análise', engine: 'Stockfish', evaluating: 'Avaliando', depth: 'Profundidade', bestLine: 'Melhor linha', engineOff: 'Avaliação desligada', copyFen: 'Copiar FEN', import: 'Importar', reset: 'Reiniciar', live: 'Avaliação da engine', mateIn: 'Mate em', fenCopied: 'FEN copiada', engineError: 'A engine não pôde ser carregada neste navegador.' },
+  settings: {
+    title: 'Configurações', graphics: 'Imagem', audio: 'Som', board: 'Tabuleiro', preset: 'Qualidade', low: 'Econômico', medium: 'Equilibrado', high: 'Alto', ultra: 'Ultra', auto: 'Ajuste automático', autoHint: 'Reduz a qualidade se o ritmo de quadros cair', resolution: 'Resolução de renderização',
+    showFps: 'Mostrar quadros por segundo', device: 'Dispositivo',
+    music: 'Música', ambience: 'Ambiente', effects: 'Peças', alerts: 'Alertas', musicInGame: 'Música durante as partidas', mute: 'Silenciar tudo',
+    animation: 'Animação das peças', animFull: 'Completa', animReduced: 'Reduzida', animOff: 'Desativada', intro: 'Aproximação da câmera ao iniciar', hints: 'Indicar casas de destino', coords: 'Mostrar coordenadas no modo 2D', ambient: 'Movimento do ambiente',
+  },
+  errors: {
+    generic: 'Algo não saiu como esperado. Tente novamente.', network: 'Sem conexão com o servidor. Verifique sua internet.', invalid: 'Revise os dados informados.', unauthorized: 'Sua credencial nesta sala não é válida.', 'not-found': 'Sala não encontrada.', full: 'Esta sala já está completa.',
+    'not-your-turn': 'Ainda não é a sua vez.', 'illegal-move': 'Lance ilegal.', stale: 'A posição foi atualizada pelo servidor.', 'wrong-phase': 'Esta ação não está disponível agora.', 'rate-limited': 'Muitas tentativas. Aguarde um instante.', 'not-allowed': 'Esta ação não está disponível agora.', expired: 'A sala expirou.', 'server-busy': 'O servidor está ocupado. Tente em instantes.', origin: 'Origem não autorizada.',
+    webgl: 'Este dispositivo não oferece aceleração 3D. O tabuleiro 2D foi ativado.', contextLost: 'O ambiente 3D foi interrompido pelo dispositivo. O tabuleiro 2D assumiu a partida.',
+  },
+  a11y: { board: 'Tabuleiro de xadrez', square: 'Casa', empty: 'vazia', selected: 'selecionada', legal: 'destino possível', clock: 'Relógio' },
+} as const;

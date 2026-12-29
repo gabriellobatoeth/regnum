@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-preview
+*.log
+.env
+data/
+test-results/
+playwright-report/
+.DS_Store
+apps/web/public/vendor
+!.env.example
+entrega
