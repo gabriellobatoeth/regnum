@@ -190,6 +190,15 @@ describe('partida em rede', () => {
     expect([y.a.state.ply, y.b.state.ply]).toEqual([0, 0]);
     expect(await y.a.raw({ type: 'move', id: randomUUID(), game: 1, ply: 2, from: 'e7', to: 'e5' })).toMatchObject({ ok: false });
   });
+  it('com o cabeçalho da borda, cada visitante tem cota própria; valor inválido cai na cota da conexão', async () => {
+    const body = { nickname: 'Ana', color: 'w', timeControl: { initial: 600, increment: 0 } };
+    const create = (url: string, ip: string) => post(`${url}/api/rooms`, body, { 'cf-connecting-ip': ip }).then((r) => r.status);
+    const edge = await serve({ clientIpHeader: 'cf-connecting-ip', createPerMinute: 1 });
+    expect([await create(edge.url, '203.0.113.7'), await create(edge.url, '203.0.113.7'), await create(edge.url, '2001:db8::9')]).toEqual([201, 429, 201]);
+    expect([await create(edge.url, 'lixo'), await create(edge.url, 'outro lixo')]).toEqual([201, 429]);
+    const direct = await serve({ createPerMinute: 1 }); // sem configuração, o cabeçalho é ignorado e não serve para burlar o limite
+    expect([await create(direct.url, '203.0.113.7'), await create(direct.url, '203.0.113.8')]).toEqual([201, 429]);
+  });
   it('arquivos estáticos não consomem a cota da API', async () => {
     const s = await serve();
     const codes = await Promise.all(Array.from({ length: 700 }, () => fetch(`${s.url}/assets/x.js`).then((r) => r.status)));

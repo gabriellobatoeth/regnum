@@ -19,7 +19,7 @@ Preços e limites consultados em 28/12/2026: [Render](https://render.com/docs/fr
 
 1. Suba este projeto para um repositório no GitHub.
 2. No painel do Render: **New → Blueprint**, autorize o acesso ao repositório e confirme.
-3. O Render lê `render.yaml`, cria o serviço e o banco e informa o endereço `https://….onrender.com`.
+3. O Render lê `render.yaml`, cria o serviço e o banco na região Virginia, a mais próxima do Brasil, e informa o endereço `https://….onrender.com`.
 
 Enquanto houver jogadores conectados e trocando mensagens, o serviço não dorme. Para uso real, passe o serviço e o banco para planos pagos.
 
@@ -51,7 +51,7 @@ O Caddy obtém e renova o certificado HTTPS.
 
 ## Código-fonte
 
-A GPL-3.0 exige oferecer o código a quem recebe o jogo, e abrir a página já é recebê-lo. Informe o endereço do repositório público em `VITE_SOURCE_URL` **na compilação** (no Render, o painel pede o valor; no Fly, em `[build.args]`; na VPS, no `.env`). O link aparece em "Licenças e créditos".
+A GPL-3.0 exige oferecer o código a quem recebe o jogo, e abrir a página já é recebê-lo. Informe o endereço do repositório público em `VITE_SOURCE_URL` **na compilação** (no Render, em **Environment**, seguido de nova publicação; no Fly, em `[build.args]`; na VPS, no `.env`). O link aparece em "Licenças e créditos".
 
 ## Validar depois de publicar
 
@@ -67,5 +67,5 @@ Faça também uma partida entre dois aparelhos em redes diferentes, por exemplo 
 
 - **Atualizações:** ao receber SIGTERM, o servidor congela os relógios e grava as partidas. Ao voltar, elas continuam de onde pararam.
 - **Saúde:** `GET /api/health`.
-- **Proxy:** `TRUST_PROXY` precisa corresponder ao número de proxies à frente. Com valor errado, o limite de requisições trata todos os jogadores como um só.
+- **IP do visitante:** o limite de requisições é por IP. No Render e no Fly, ele vem do cabeçalho gravado pela borda (`CLIENT_IP_HEADER`). Na VPS, `TRUST_PROXY` precisa corresponder ao número de proxies à frente. Se estiver errado, todos os jogadores dividem a mesma cota, e o sintoma é "muitas tentativas" ao criar salas com pouca gente. Isso não foi verificado no Render real.
 - **Dados:** partidas encerradas são apagadas após 30 dias. Salas sem atividade expiram antes disso, em no máximo 15 dias.

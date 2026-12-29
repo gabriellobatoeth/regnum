@@ -15,6 +15,8 @@ export interface Config {
   allowedOrigins: string[];
   /** Quantidade de proxies confiáveis à frente do servidor (0 = nenhum). */
   trustProxy: number;
+  /** Cabeçalho em que a borda da hospedagem grava o IP do visitante. Só use um que ela sobrescreva; senão, o cliente poderia forjá-lo. */
+  clientIpHeader: string;
   staticDir: string | null;
   maxRooms: number;
   startDelayMs: number;
@@ -34,6 +36,7 @@ export function loadConfig(): Config {
     sqlitePath: process.env.SQLITE_PATH || './data/regnum.db',
     allowedOrigins: (process.env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean),
     trustProxy: int('TRUST_PROXY', 0),
+    clientIpHeader: (process.env.CLIENT_IP_HEADER || '').toLowerCase(),
     staticDir: process.env.STATIC_DIR ?? null,
     maxRooms: int('MAX_ROOMS', 5000),
     startDelayMs: int('START_DELAY_MS', 4000),

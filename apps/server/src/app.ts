@@ -12,7 +12,7 @@ import { SqliteStore } from './persistence/sqlite.ts';
 import type { Store } from './persistence/Store.ts';
 import { createRealtime } from './realtime.ts';
 import { RoomManager } from './rooms/RoomManager.ts';
-import { originAllowed } from './security.ts';
+import { clientIp, originAllowed } from './security.ts';
 
 export async function buildApp(cfg: Config, injected?: Store) {
   const app = Fastify({
@@ -62,7 +62,7 @@ export async function buildApp(cfg: Config, injected?: Store) {
   const isApi = (url: string) => url.startsWith('/api/');
   await app.register(rateLimit, {
     global: true, max: (req) => (isApi(req.url) ? 600 : 6000), timeWindow: '1 minute',
-    keyGenerator: (req) => `${isApi(req.url) ? 'api' : 'web'}:${req.ip}`,
+    keyGenerator: (req) => `${isApi(req.url) ? 'api' : 'web'}:${clientIp(req.headers, cfg.clientIpHeader, req.ip)}`,
     errorResponseBuilder: () => ({ statusCode: 429, error: 'rate-limited' satisfies ErrorCode }),
   });
 

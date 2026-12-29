@@ -9,6 +9,7 @@ kill_timeout = "15s"
 
 [env]
   TRUST_PROXY = "1"
+  CLIENT_IP_HEADER = "fly-client-ip"
   SQLITE_PATH = "/data/regnum.db"
 
 [mounts]
