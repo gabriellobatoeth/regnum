@@ -18,3 +18,4 @@ databases:
     region: virginia
     databaseName: regnum
     postgresMajorVersion: "16"
+    ipAllowList: [] # sem acesso externo: só o serviço, pela rede interna
